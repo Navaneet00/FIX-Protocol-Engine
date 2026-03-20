@@ -242,36 +242,6 @@ Order 2: Sell 200 @ 2501.00 → Filled  210,035 ns
 Order 3: Buy  300 @ 2501.50 → Filled  148,068 ns
 ```
 
----
-
-## What This Demonstrates
-
-**Protocol Engineering**
-FIX at the byte level — tag sequencing, checksum calculation,
-message lifecycle, execution report handling. This is the
-exact knowledge needed to build exchange connectivity in
-production trading systems.
-
-**Network Low-Latency**
-Every socket option (`TCP_NODELAY`, `SO_SNDBUF`, `SO_REUSEADDR`)
-has a measured latency impact. Understanding why — not just
-what to set — is the distinction between a systems engineer
-and someone copying stack overflow.
-
-**Measurement Discipline**
-Every claim has a measured number. p99 matters more than p50
-in trading — one slow order misses the market. Averages hide
-tail latency. All numbers come from `rdtsc` with percentile
-reporting across 1000 samples.
-
-**Thread Safety**
-Producer (client) and consumer (server) run as separate OS
-threads. Atomic flag synchronization ensures server is ready
-before client connects. Clean shutdown via `shutdown(SD_BOTH)`
-ensures no thread hangs on program exit.
-
----
-
 ## Related Project
 
 [OrderBook](https://github.com/Navaneet00/OrderBook) —
