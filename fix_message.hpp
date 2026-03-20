@@ -240,7 +240,7 @@ class FIXParser{
             {"0","Heartbeat"}
         };
 
-        cout << "─── FIX Message ───────────────────\n";
+        cout << "═══ FIX Message ═══════════════════\n";
 
         for(auto& [tag, val] : fields){
             string name = tagNames.count(tag)? tagNames[tag] : "Tag" + to_string(tag);
@@ -260,7 +260,7 @@ class FIXParser{
             cout << " Tag " << std::setw(3) << tag << " " << std::left << std::setw(15) << name << " = " << display << "\n";
         }
 
-        cout << "────────────────────────────────────\n";
+        cout << "════════════════════════════════════\n";
     }
 };
 
@@ -323,7 +323,7 @@ extract "178" from message → 178
 178 == 178 → true ← valid
 
 STEP 5 — print():
-─── FIX Message ───────────────────
+═══ FIX Message ═════════════════════
   Tag   8 Version         = FIX.4.2
   Tag   9 Length          = 133
   Tag  11 ClOrdId         = ORD001
@@ -340,6 +340,6 @@ STEP 5 — print():
   Tag  56 Target          = EXCHANGE
   Tag  60 Tag60           = 20240101-09:15:00.000
   Tag  10 Checksum        = 178
-────────────────────────────────────
+════════════════════════════════════
 
 */

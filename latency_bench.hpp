@@ -54,7 +54,7 @@ class LatencyStats{
         // Set formatting: fixed decimal point with 1-digit precision
         cout << fixed << setprecision(1);
 
-        cout << "\n─── Latency Report: " << name << " ───\n";
+        cout << "\nLatency Report: " << name << " \n";
         cout << "  Samples:  " << n << "\n";
         cout << "  Min:      " << samples[0] << " ns\n";
         cout << "  p50:      " << samples[n * 50 / 100] << " ns\n";
@@ -62,6 +62,6 @@ class LatencyStats{
         cout << "  p99:      " << samples[n * 99 / 100] << " ns\n";
         cout << "  p999:     " << samples[n * 999 / 1000] << " ns\n";
         cout << "  Max:      " << samples[n - 1] << " ns\n";
-        cout << "────────────────────────────────\n";
+        cout << "\n";
     }
 };
